@@ -159,7 +159,7 @@ const ORDER_ENDPOINT = "http://localhost:4567/order";
 
 ### هاست استاتیک (GitHub Pages / Netlify / Vercel)
 نسخه فعلی روی **GitHub Pages** در آدرس زیر منتشر می‌شود:
-`https://kiyan-rahmati.github.io/artax-portfolio/`
+`https://kiyan-rahmati.github.io/artax-portfolio-/`
 
 روی GitHub Pages همه صفحات، ۵ پوسته، پروژه‌های زنده گیت‌هاب و فرم‌ها در **حالت نمایشی** کار می‌کنند
 (PHP اجرا نمی‌شود، پس سفارش با کد `ARX-DEMO-...` نمایش داده می‌شود و پرداخت آنلاین فعال نیست).
