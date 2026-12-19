@@ -158,7 +158,14 @@ const ORDER_ENDPOINT = "http://localhost:4567/order";
 کل پوشه را در `public_html` آپلود کن و مطمئن شو پوشه `data/` قابل نوشتن (writable) است. برای پرداخت آنلاین `ZARINPAL_MERCHANT_ID` را تنظیم کن (یا مستقیم در `php/config.php`). روی Apache فایل `data/.htaccess` از دسترسی مستقیم به لاگ سفارش‌ها جلوگیری می‌کند.
 
 ### هاست استاتیک (GitHub Pages / Netlify / Vercel)
-سایت کامل و صفحات و پروژه‌های زنده کار می‌کنند و فرم سفارش در حالت نمایشی پاسخ می‌دهد. برای فعال‌سازی واقعی، بک‌اند PHP را روی هاست PHP اجرا کن و آدرس‌های `API_ENDPOINT` / `ORDER_ENDPOINT` / `PAYMENT_ENDPOINT` را در `js/app.js` به آن دامنه وصل کن (یا از Ruby روی Render/Railway/Fly استفاده کن).
+نسخه فعلی روی **GitHub Pages** در آدرس زیر منتشر می‌شود:
+`https://kiyan-rahmati.github.io/artax-portfolio/`
+
+روی GitHub Pages همه صفحات، ۵ پوسته، پروژه‌های زنده گیت‌هاب و فرم‌ها در **حالت نمایشی** کار می‌کنند
+(PHP اجرا نمی‌شود، پس سفارش با کد `ARX-DEMO-...` نمایش داده می‌شود و پرداخت آنلاین فعال نیست).
+برای فعال‌سازی واقعی سفارش‌ها و پرداخت زرین‌پال، پوشه را روی یک هاست PHP آپلود کن و
+`ZARINPAL_MERCHANT_ID` را تنظیم کن، یا بک‌اند Ruby را روی Render/Railway/Fly اجرا کن.
+فایل `.nojekyll` در ریشه باعث می‌شود GitHub Pages بدون پردازش Jekyll فایل‌ها را همان‌طور که هستند منتشر کند.
 
 ### Git
 ```bash
