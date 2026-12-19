@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <!-- ============================================================
+       لوگو: برای تغییر لوگو یا فایل assets/logo.png را جایگزین کن،
+       یا در js/app.js مقدار LOGO_SRC را تغییر بده (بخش LOGO CONFIG).
+       ============================================================ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARTAX DEV — تیم توسعه نرم‌افزار | مهندسی آینده</title>
+  <meta name="description" content="ARTAX DEV — تیم توسعه نرم‌افزار: طراحی و توسعه وب‌سایت‌های مدرن، سریع و حرفه‌ای. Engineering the Future.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="ARTAX DEV — تیم مهندسی آینده">
+  <meta property="og:description" content="توسعه وب‌سایت‌های مدرن و حرفه‌ای توسط تیم ARTAX DEV">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-obsidian" data-theme="obsidian" data-page="home" data-base="">
+
+  <!-- ============ Preloader ============ -->
+  <div class="preloader" id="preloader">
+    <img src="assets/logo.png" data-logo alt="ARTAX DEV" class="preloader-logo">
+    <div class="preloader-bar"><span></span></div>
+  </div>
+
+  <!-- ============ Navbar ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="ARTAX DEV — صفحه اصلی">
+        <img src="assets/logo.png" data-logo alt="ARTAX DEV" class="brand-logo">
+        <span class="brand-text">ARTAX <em>DEV</em></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="منوی اصلی">
+        <a href="index.html" class="active">خانه</a>
+        <a href="index.html#about">درباره</a>
+        <a href="index.html#services">خدمات</a>
+        <a href="projects/index.html">پروژه‌ها</a>
+        <a href="pricing/index.html">نرخ‌نامه و سفارش</a>
+        <a href="index.html#team">تیم</a>
+        <a href="index.html#contact">تماس</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="تغییر پوسته" title="تغییر پوسته">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+        <a href="pricing/index.html" class="btn btn-gold btn-sm nav-cta">ثبت سفارش</a>
+        <button class="mobile-menu-btn" id="mobile-menu" aria-label="فهرست موبایل" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="home">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> ARTAX DEV · Engineering the Future</span>
+        <h1 class="hero-title">
+          ما <span class="gold-text">آینده</span> وب را می‌سازیم
+        </h1>
+        <p class="hero-lead">
+          ما <strong>تیم ARTAX DEV</strong> هستیم؛ گروهی از توسعه‌دهندگان فرانت‌اند و بک‌اند که
+          تجربه‌های دیجیتال سریع، مدرن و بی‌نقص می‌سازند تا برند شما متمایز بماند.
+        </p>
+        <div class="hero-actions">
+          <a href="projects/index.html" class="btn btn-gold">مشاهده نمونه‌کارها</a>
+          <a href="pricing/index.html" class="btn btn-ghost">نرخ‌نامه و سفارش</a>
+        </div>
+        <div class="hero-badges">
+          <div class="badge"><strong>+3</strong><span>سال تجربه</span></div>
+          <div class="badge"><strong>+20</strong><span>پروژه</span></div>
+          <div class="badge"><strong>100%</strong><span>رضایت مشتری</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-emblem">
+          <img src="assets/logo.png" data-logo alt="ARTAX DEV emblem" class="hero-logo">
+          <div class="emblem-ring"></div>
+          <div class="emblem-ring ring-2"></div>
+        </div>
+        <div class="floating-card card-1">
+          <span class="fc-icon">⚡</span>
+          <div><strong>سریع</strong><small>مانند سونیک</small></div>
+        </div>
+        <div class="floating-card card-2">
+          <span class="fc-icon">🛡️</span>
+          <div><strong>امن</strong><small>کدنویسی تمیز</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll"><span></span></div>
+  </section>
+
+  <!-- ============ Marquee ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Laravel</span>
+      <span>Vue.js</span><span>React</span><span>MySQL</span><span>Python</span><span>Django</span>
+      <span>Git</span><span>Docker</span><span>Linux</span><span>AJAX</span>
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Laravel</span>
+      <span>Vue.js</span><span>React</span><span>MySQL</span><span>Python</span><span>Django</span>
+      <span>Git</span><span>Docker</span><span>Linux</span><span>AJAX</span>
+    </div>
+  </div>
+
+  <!-- ============ About ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">درباره ما</span>
+        <h2 class="section-title">مهندسی با <span class="gold-text">وسواس</span> و جزئیات</h2>
+        <p class="section-sub">از ۲۰۲۲ در حال ساخت وب‌سایت‌هایی هستیم که نه‌تنها کار می‌کنند، بلکه دلیل کارکردشان را می‌دانیم.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>ما <strong>تیم ARTAX DEV</strong> هستیم؛ تیمی از توسعه‌دهندگان وب و هوش مصنوعی — جایی که ایده‌های شما به تجربه‌های دیجیتال واقعی تبدیل می‌شوند.</p>
+          <p>فلسفه ما ساده است: خوب نوشتن کد فقط «کار کردن» نیست؛ دانستن <em>چرا</em> کار می‌کند، قابل‌فهم نگه‌داشتن آن و بهتر کردنش در طول زمان است.</p>
+          <ul class="about-facts">
+            <li><span>تخصص</span><b>توسعه فرانت‌اند و بک‌اند</b></li>
+            <li><span>شروع فعالیت</span><b>۲۰۲۲</b></li>
+            <li><span>محل</span><b>رشت، گیلان، ایران</b></li>
+            <li><span>وضعیت</span><b>آماده همکاری فریلنس</b></li>
+          </ul>
+        </div>
+
+        <div class="about-panel">
+          <div class="panel-glow"></div>
+          <img src="assets/logo.png" data-logo alt="ARTAX DEV" class="panel-logo">
+          <h3>ARTAX DEV</h3>
+          <p class="panel-tagline">Engineering the Future</p>
+          <div class="panel-divider"></div>
+          <p class="panel-text">تیم کوچک، تعهد بزرگ. هر پروژه را مثل اثر هنری خودمان می‌سازیم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Services ============ -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">خدمات</span>
+        <h2 class="section-title">چه چیزی برای <span class="gold-text">شما</span> می‌سازیم</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>طراحی فرانت‌اند</h3>
+          <p>رابط‌های مدرن، ریسپانسیو و کاربرپسند با HTML5، CSS3، JavaScript، Vue و React.</p>
+          <ul><li>طراحی ریسپانسیو</li><li>انیمیشن‌های نرم</li><li>SEO-friendly</li></ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">⚙️</div>
+          <h3>توسعه بک‌اند</h3>
+          <p>API‌های امن و مقیاس‌پذیر با PHP، Laravel و پایگاه‌داده MySQL.</p>
+          <ul><li>REST API</li><li>احراز هویت</li><li>پایگاه‌داده</li></ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>سرعت و بهینه‌سازی</h3>
+          <p>وب‌سایت‌هایی که در کسری از ثانیه بار می‌شوند — سریع مثل سونیک.</p>
+          <ul><li>بهینه‌سازی تصویر</li><li>کش و CDN</li><li>Lighthouse ۹۰+</li></ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">🛡️</div>
+          <h3>امنیت و نگهداری</h3>
+          <p>کدنویسی امن، پشتیبان‌گیری و پشتیبانی مداوم برای آرامش خاطر شما.</p>
+          <ul><li>اعتبارسنجی ورودی</li><li>پشتیبان‌گیری</li><li>پشتیبانی</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Skills ============ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">مهارت‌ها</span>
+        <h2 class="section-title">جعبه‌ابزار <span class="gold-text">تکنولوژی</span></h2>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skills-bars" id="skills-bars">
+          <!-- injected by JS -->
+        </div>
+        <div class="skills-tags">
+          <h3>ابزارها و فناوری‌ها</h3>
+          <div class="tag-cloud" id="tag-cloud">
+            <!-- injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Live projects preview (GitHub API) ============ -->
+  <section class="section section-alt" id="live-projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">زنده از GitHub</span>
+        <h2 class="section-title">آخرین پروژه‌های <span class="gold-text">تیم</span></h2>
+        <p class="section-sub">جدیدترین کارهای کیان رحمتی و سپنتا حسینی — مستقیم از GitHub API</p>
+        <div class="live-badge" id="projects-status">
+          <span class="live-dot"></span>
+          <span id="projects-status-text">در حال دریافت پروژه‌ها از GitHub ...</span>
+          <button type="button" class="live-refresh" id="projects-refresh" aria-label="بروزرسانی لیست پروژه‌ها" title="بروزرسانی">↻</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid" data-limit="3" aria-live="polite">
+        <!-- Latest live projects injected by JS -->
+      </div>
+
+      <div class="projects-cta">
+        <a href="projects/index.html" class="btn btn-gold">مشاهده همه پروژه‌ها</a>
+        <a href="pricing/index.html" class="btn btn-ghost">نرخ‌نامه و سفارش</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Testimonials ============ -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">نظرات</span>
+        <h2 class="section-title">مشتریان چه می‌گویند</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <figure class="testimonial">
+          <div class="quote-mark">”</div>
+          <blockquote>سایت من با ARTAX DEV خیلی سریع و حرفه‌ای شد. دقیقاً همان چیزی که می‌خواستم.</blockquote>
+          <figcaption><span class="t-avatar">م</span><div><strong>مریم ر.</strong><small>صاحب کسب‌وکار</small></div></figcaption>
+        </figure>
+        <figure class="testimonial">
+          <div class="quote-mark">”</div>
+          <blockquote>کدنویسی تمیز و پشتیبانی عالی. روند کار کاملاً شفاف و منظم بود.</blockquote>
+          <figcaption><span class="t-avatar">ع</span><div><strong>علی ک.</strong><small>استارتاپ</small></div></figcaption>
+        </figure>
+        <figure class="testimonial">
+          <div class="quote-mark">”</div>
+          <blockquote>سرعت سایت من بعد از بازطراحی واقعاً باورنکردنی شد. مشتری‌ها راضی‌اند.</blockquote>
+          <figcaption><span class="t-avatar">س</span><div><strong>سارا ن.</strong><small>فروشگاه آنلاین</small></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Team ============ -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">تیم ما</span>
+        <h2 class="section-title">تیم <span class="gold-text">ARTAX DEV</span></h2>
+        <p class="section-sub">تیمی دو نفره از توسعه‌دهندگان وب و هوش مصنوعی که با عشق به جزئیات، آینده را می‌سازند.</p>
+      </div>
+
+      <div class="team-grid">
+        <!-- ===== سپنتا حسینی — دانشجوی مهندسی مکانیک · علاقه‌مند به هوش مصنوعی ===== -->
+        <article class="team-card reveal">
+          <div class="team-avatar-wrap">
+            <img class="team-photo" src="assets/team/sepanta.jpg" alt="سپنتا حسینی" onerror="this.classList.add('is-missing')">
+            <span class="team-avatar">س</span>
+          </div>
+          <h3>سپنتا حسینی</h3>
+          <span class="team-role">دانشجوی مهندسی مکانیک · علاقه‌مند به هوش مصنوعی</span>
+          <p>دانشجوی مهندسی مکانیک، علاقه‌مند به برنامه‌نویسی پایتون، هوش مصنوعی و یادگیری ماشین؛ با تمرکز بر استفاده از ابزارهای هوشمند برای چالش‌های واقعی مهندسی.</p>
+          <div class="team-skills"><span>Python</span><span>AI &amp; Machine Learning</span><span>Engineering Applications</span></div>
+          <div class="team-social">
+            <a href="https://github.com/sepanta-hosseini" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://t.me/SsXy05" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://instagram.com/sepantahosseini46" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:hosseinisepanta05@gmail.com">Email</a>
+          </div>
+          <a class="team-page-link" href="sepanta/index.html">مشاهده صفحه اختصاصی سپنتا ←</a>
+        </article>
+
+        <!-- ===== کیان رحمتی — بنیان‌گذار و مدیر ===== -->
+        <article class="team-card team-card--founder reveal">
+          <span class="founder-badge">بنیان‌گذار و مدیر</span>
+          <div class="team-avatar-wrap">
+            <img class="team-photo" src="assets/team/kiyan.jpg" alt="کیان رحمتی" onerror="this.classList.add('is-missing')">
+            <span class="team-avatar">ک</span>
+          </div>
+          <h3>کیان رحمتی</h3>
+          <span class="team-role">بنیان‌گذار و مدیر ARTAX DEV · دانشجوی مهندسی کامپیوتر · توسعه‌دهنده وب</span>
+          <p>دانشجوی مهندسی کامپیوتر و توسعه‌دهنده وب؛ علاقه‌مند به ساخت اپلیکیشن‌های کاربردی و واکنش‌گرا. با HTML، CSS، JavaScript، PHP، Laravel و SQL کار می‌کند و در حال گسترش مهارت‌ها در C#/.NET، توسعه بک‌اند و هوش مصنوعی است.</p>
+          <div class="team-skills">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Laravel</span><span>SQL / MySQL</span><span>AJAX</span><span>Git</span><span>C#</span><span>.NET</span>
+          </div>
+          <div class="team-also"><b>همچنین:</b> Linux · REST APIs · Backend Development · AI / ML</div>
+          <div class="team-social">
+            <a href="https://github.com/kiyan-rahmati" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://t.me/Xyzc0de1" target="_blank" rel="noopener">Telegram</a>
+            <a href="mailto:kiyan.rahmati.ss@gmail.com">Email</a>
+          </div>
+          <a class="team-page-link" href="kiyan/index.html">مشاهده صفحه اختصاصی کیان ←</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">تماس</span>
+        <h2 class="section-title">بیایید <span class="gold-text">پروژه شما</span> را بسازیم</h2>
+        <p class="section-sub">ایده‌تان را بفرستید؛ تیم ARTAX DEV در کمترین زمان پاسخ می‌دهد.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">نام و نام خانوادگی</label>
+              <input type="text" id="name" name="name" placeholder="مثلاً علی احمدی" required>
+            </div>
+            <div class="field">
+              <label for="email">پست الکترونیک</label>
+              <input type="email" id="email" name="email" placeholder="email@example.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">موضوع</label>
+            <input type="text" id="subject" name="subject" placeholder="درباره چه چیزی صحبت کنیم؟" required>
+          </div>
+          <div class="field">
+            <label for="message">پیام</label>
+            <textarea id="message" name="message" rows="5" placeholder="پروژه شما چیست؟ بودجه و زمان‌بندی؟" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full" id="form-btn">
+            <span id="form-btn-text">ارسال پیام</span>
+            <span class="btn-loader" id="form-loader" style="display:none"></span>
+          </button>
+          <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+        </form>
+
+        <aside class="contact-side">
+          <div class="contact-card">
+            <span class="ci-icon">📧</span>
+            <div><small>ایمیل</small><a href="mailto:kiyan.rahmati.ss@gmail.com">kiyan.rahmati.ss@gmail.com</a></div>
+          </div>
+          <div class="contact-card">
+            <span class="ci-icon">🐙</span>
+            <div><small>گیت‌هاب</small><a href="https://github.com/kiyan-rahmati" target="_blank" rel="noopener">github.com/kiyan-rahmati</a></div>
+          </div>
+          <div class="contact-card">
+            <span class="ci-icon">💼</span>
+            <div><small>لینکدین</small><a href="https://www.linkedin.com/in/kiyan-rahmati/" target="_blank" rel="noopener">in/kiyan-rahmati</a></div>
+          </div>
+          <div class="contact-card">
+            <span class="ci-icon">📍</span>
+            <div><small>محل</small><span>رشت، گیلان، ایران</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" data-logo alt="ARTAX DEV" class="footer-logo">
+        <div>
+          <strong>ARTAX DEV</strong>
+          <p>Engineering the Future</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">خانه</a>
+        <a href="index.html#about">درباره</a>
+        <a href="index.html#services">خدمات</a>
+        <a href="projects/index.html">پروژه‌ها</a>
+        <a href="pricing/index.html">نرخ‌نامه و سفارش</a>
+        <a href="kiyan/index.html">کیان رحمتی</a>
+        <a href="sepanta/index.html">سپنتا حسینی</a>
+        <a href="index.html#contact">تماس</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> ARTAX DEV — تیم توسعه نرم‌افزار · Engineering the Future</p>
+    </div>
+  </footer>
+
+  <a href="#home" class="back-to-top" id="back-to-top" aria-label="بازگشت به بالا">↑</a>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

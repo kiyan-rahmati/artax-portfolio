@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Ruby
+ruby/.bundle/
+ruby/vendor/bundle/
+ruby/Gemfile.lock
+
+# PHP / logs
+*.log
+error_log
+.env
+php/PHPMailer/
+
+# Node (if added later)
+node_modules/
+
+# Runtime data (orders / payments log) — keep folder protections but ignore logs
+data/*.jsonl
+data/*.log

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نرخ‌نامه، سفارش و پرداخت آنلاین | ARTAX DEV</title>
+  <meta name="description" content="نرخ‌نامه خدمات ARTAX DEV، ثبت سفارش پروژه، درخواست همکاری و پرداخت آنلاین امن.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="نرخ‌نامه و سفارش | ARTAX DEV">
+  <meta property="og:description" content="بسته‌های طراحی سایت، فروشگاه و هوش مصنوعی — ثبت سفارش و پرداخت آنلاین">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="theme-obsidian" data-theme="obsidian" data-page="pricing" data-base="../">
+
+  <!-- ============ Preloader ============ -->
+  <div class="preloader" id="preloader">
+    <img src="../assets/logo.png" data-logo alt="ARTAX DEV" class="preloader-logo">
+    <div class="preloader-bar"><span></span></div>
+  </div>
+
+  <!-- ============ Navbar ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="ARTAX DEV — صفحه اصلی">
+        <img src="../assets/logo.png" data-logo alt="ARTAX DEV" class="brand-logo">
+        <span class="brand-text">ARTAX <em>DEV</em></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="منوی اصلی">
+        <a href="../index.html">خانه</a>
+        <a href="../index.html#about">درباره</a>
+        <a href="../index.html#services">خدمات</a>
+        <a href="../projects/index.html">پروژه‌ها</a>
+        <a href="../pricing/index.html" class="active">نرخ‌نامه و سفارش</a>
+        <a href="../index.html#team">تیم</a>
+        <a href="../index.html#contact">تماس</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="تغییر پوسته" title="تغییر پوسته">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+        <a href="#order" class="btn btn-gold btn-sm nav-cta">ثبت سفارش</a>
+        <button class="mobile-menu-btn" id="mobile-menu" aria-label="فهرست موبایل" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Page Hero ============ -->
+  <section class="page-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر صفحه">
+        <a href="../index.html">خانه</a><span>/</span><span>نرخ‌نامه و سفارش</span>
+      </nav>
+      <span class="eyebrow"><span class="dot"></span> شفاف، مطمئن، آنلاین</span>
+      <h1 class="hero-title">نرخ‌نامه و <span class="gold-text">سفارش</span></h1>
+      <p class="page-lead">
+        بسته مناسب پروژه‌تان را انتخاب کنید، سفارش یا درخواست همکاری‌تان را ثبت کنید و مبلغ را
+        به‌صورت <strong>آنلاین و امن</strong> از طریق درگاه زرین‌پال پرداخت کنید.
+      </p>
+      <div class="demo-notice" role="note">
+        <span>🧪</span>
+        <p>
+          <strong>نسخه نمایشی:</strong> این صفحه فعلاً دکوری است؛ لیست قیمت‌ها و فرم سفارش/همکاری آماده‌اند و
+          پس از خرید هاست و دامنه، ثبت واقعی سفارش‌ها، ارسال ایمیل و پرداخت آنلاین به‌سادگی فعال می‌شود.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-gold">مشاهده بسته‌ها</a>
+        <a href="#order" class="btn btn-ghost">ثبت سفارش / درخواست همکاری</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Pricing packages ============ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">نرخ‌نامه</span>
+        <h2 class="section-title">بسته‌های <span class="gold-text">ARTAX DEV</span></h2>
+        <p class="section-sub">قیمت‌ها پایه هستند و پیش از شروع کار، جزئیات و قیمت نهایی شفاف اعلام می‌شود.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <article class="price-card reveal">
+          <span class="price-icon">🚀</span>
+          <h3>سایت تک‌صفحه‌ای</h3>
+          <p class="price-desc">مناسب معرفی شخصی، رزومه و کسب‌وکارهای کوچک</p>
+          <div class="price-amount"><b>۲٫۵۰۰٫۰۰۰</b><span>تومان</span></div>
+          <ul class="price-features">
+            <li>طراحی اختصاصی تک‌صفحه‌ای</li>
+            <li>ریسپانسیو کامل (موبایل و دسکتاپ)</li>
+            <li>فرم تماس با ارسال AJAX</li>
+            <li>بهینه‌سازی سرعت و سئوی پایه</li>
+            <li>تحویل ۵ تا ۷ روز کاری</li>
+          </ul>
+          <button type="button" class="btn btn-ghost btn-full" data-select-package="starter">ثبت سفارش این بسته</button>
+        </article>
+
+        <!-- Business (featured) -->
+        <article class="price-card price-card--featured reveal">
+          <span class="price-badge">پیشنهاد ویژه</span>
+          <span class="price-icon">🏢</span>
+          <h3>سایت شرکتی / فروشگاهی</h3>
+          <p class="price-desc">برای شرکت‌ها، کافه‌ها و فروشگاه‌های در حال رشد</p>
+          <div class="price-amount"><b>۶٫۵۰۰٫۰۰۰</b><span>تومان</span></div>
+          <ul class="price-features">
+            <li>وب‌سایت چندصفحه‌ای اختصاصی</li>
+            <li>پنل مدیریت ساده برای محتوا</li>
+            <li>فرم سفارش و فرم تماس</li>
+            <li>سئوی فنی و سرعت بالا</li>
+            <li>پشتیبانی ۱ ماهه رایگان</li>
+            <li>تحویل ۲ تا ۳ هفته کاری</li>
+          </ul>
+          <button type="button" class="btn btn-gold btn-full" data-select-package="business">ثبت سفارش این بسته</button>
+        </article>
+
+        <!-- Store / Web App -->
+        <article class="price-card reveal">
+          <span class="price-icon">🛒</span>
+          <h3>فروشگاه آنلاین / وب‌اپ</h3>
+          <p class="price-desc">فروشگاه کامل با پرداخت و مدیریت سفارش</p>
+          <div class="price-amount"><b>۱۲٫۰۰۰٫۰۰۰</b><span>تومان</span></div>
+          <ul class="price-features">
+            <li>فروشگاه کامل محصولات و سفارش‌ها</li>
+            <li>اتصال به درگاه پرداخت آنلاین</li>
+            <li>حساب کاربری و احراز هویت</li>
+            <li>پنل مدیریت محصولات و گزارش‌ها</li>
+            <li>پشتیبانی ۲ ماهه</li>
+            <li>تحویل ۳ تا ۵ هفته کاری</li>
+          </ul>
+          <button type="button" class="btn btn-ghost btn-full" data-select-package="store">ثبت سفارش این بسته</button>
+        </article>
+
+        <!-- AI -->
+        <article class="price-card reveal">
+          <span class="price-icon">🤖</span>
+          <h3>راهکار هوش مصنوعی و بات</h3>
+          <p class="price-desc">به سرپرستی سپنتا حسینی — بات، مدل ML و API هوشمند</p>
+          <div class="price-amount"><b>۸٫۰۰۰٫۰۰۰</b><span>تومان</span></div>
+          <ul class="price-features">
+            <li>بات تلگرام / ربات گفت‌وگو</li>
+            <li>مدل‌های یادگیری ماشین با Python</li>
+            <li>API هوشمند و اتصال به سایت</li>
+            <li>داشبورد تحلیل نتایج</li>
+            <li>تحویل ۲ تا ۴ هفته کاری</li>
+          </ul>
+          <button type="button" class="btn btn-ghost btn-full" data-select-package="ai">ثبت سفارش این بسته</button>
+        </article>
+      </div>
+
+      <div class="pricing-note">
+        <span>💡</span>
+        <p>
+          پروژه‌تان در بسته‌های بالا نمی‌گنجد؟ در بخش سفارش، گزینه «پروژه سفارشی» را انتخاب کنید تا
+          پس از گفت‌وگو، قیمت اختصاصی اعلام شود. <strong>امکان پرداخت مرحله‌ای هم وجود دارد.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Order / Collaboration ============ -->
+  <section class="section section-alt" id="order">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">فرم سفارش</span>
+        <h2 class="section-title">ثبت <span class="gold-text">سفارش</span> یا درخواست همکاری</h2>
+        <p class="section-sub">سفارش پروژه را ثبت کنید و آنلاین پرداخت کنید، یا برای همکاری با تیم ARTAX DEV درخواست بفرستید.</p>
+      </div>
+
+      <div class="order-layout">
+        <!-- Form card -->
+        <div class="order-card">
+          <div class="order-tabs" role="tablist" aria-label="نوع درخواست">
+            <button type="button" class="order-tab active" id="tab-order" role="tab" aria-selected="true" aria-controls="panel-order" data-tab="order">🧾 سفارش پروژه</button>
+            <button type="button" class="order-tab" id="tab-collab" role="tab" aria-selected="false" aria-controls="panel-collab" data-tab="collab">🤝 درخواست همکاری</button>
+          </div>
+
+          <form id="order-form" novalidate>
+            <!-- Honeypot (hidden from humans, bots fill it) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="order-website">وب‌سایت</label>
+              <input type="text" id="order-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- ===== Order panel ===== -->
+            <div class="order-panel" id="panel-order" data-panel="order" role="tabpanel" aria-labelledby="tab-order">
+              <div class="field-row">
+                <div class="field">
+                  <label for="order-name">نام و نام خانوادگی *</label>
+                  <input type="text" id="order-name" name="name" placeholder="مثلاً علی احمدی" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="order-email">پست الکترونیک *</label>
+                  <input type="email" id="order-email" name="email" placeholder="email@example.com" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="order-phone">شماره تماس</label>
+                  <input type="tel" id="order-phone" name="phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" dir="ltr">
+                </div>
+                <div class="field">
+                  <label for="order-package">بسته مورد نظر *</label>
+                  <select id="order-package" name="package" required>
+                    <option value="starter" data-title="سایت تک‌صفحه‌ای" data-price="2500000">سایت تک‌صفحه‌ای — ۲٫۵۰۰٫۰۰۰ تومان</option>
+                    <option value="business" data-title="سایت شرکتی / فروشگاهی" data-price="6500000" selected>سایت شرکتی / فروشگاهی — ۶٫۵۰۰٫۰۰۰ تومان</option>
+                    <option value="store" data-title="فروشگاه آنلاین / وب‌اپلیکیشن" data-price="12000000">فروشگاه آنلاین / وب‌اپلیکیشن — ۱۲٫۰۰۰٫۰۰۰ تومان</option>
+                    <option value="ai" data-title="راهکار هوش مصنوعی و بات" data-price="8000000">راهکار هوش مصنوعی و بات — ۸٫۰۰۰٫۰۰۰ تومان</option>
+                    <option value="custom" data-title="پروژه سفارشی (توافقی)" data-price="0">پروژه سفارشی (قیمت توافقی)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="price-preview" id="order-price-preview">
+                <span>مبلغ قابل پرداخت:</span>
+                <b id="order-price-text">۶٫۵۰۰٫۰۰۰ تومان</b>
+              </div>
+
+              <div class="field">
+                <label>روش پرداخت *</label>
+                <div class="pay-methods">
+                  <label class="pay-option">
+                    <input type="radio" name="payment_method" value="online" checked>
+                    <span><b>💳 پرداخت آنلاین</b><small>انتقال امن به درگاه زرین‌پال (پس از راه‌اندازی هاست)</small></span>
+                  </label>
+                  <label class="pay-option">
+                    <input type="radio" name="payment_method" value="card">
+                    <span><b>🏦 کارت به کارت</b><small>شماره کارت پس از تأیید سفارش ارسال می‌شود</small></span>
+                  </label>
+                  <label class="pay-option">
+                    <input type="radio" name="payment_method" value="consult">
+                    <span><b>📞 هماهنگی تلفنی</b><small>مشاوره و توافق پیش از پرداخت</small></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="order-deadline">زمان تحویل مورد انتظار</label>
+                  <select id="order-deadline" name="deadline">
+                    <option value="flexible">انعطاف‌پذیر</option>
+                    <option value="urgent">فوری (کمتر از ۲ هفته)</option>
+                    <option value="normal" selected>عادی (۲ تا ۴ هفته)</option>
+                    <option value="long">بیش از یک ماه</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="order-budget">بودجه تقریبی (اختیاری)</label>
+                  <input type="text" id="order-budget" name="budget" placeholder="مثلاً ۵ تا ۸ میلیون تومان">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="order-message">توضیح پروژه *</label>
+                <textarea id="order-message" name="message" rows="5" placeholder="پروژه شما چیست؟ چه امکاناتی لازم دارید؟ نمونه مشابهی دارید؟" required></textarea>
+              </div>
+            </div>
+
+            <!-- ===== Collaboration panel ===== -->
+            <div class="order-panel" id="panel-collab" data-panel="collab" role="tabpanel" aria-labelledby="tab-collab" hidden>
+              <div class="field-row">
+                <div class="field">
+                  <label for="collab-name">نام و نام خانوادگی *</label>
+                  <input type="text" id="collab-name" name="collab_name" placeholder="نام شما" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="collab-email">پست الکترونیک *</label>
+                  <input type="email" id="collab-email" name="collab_email" placeholder="email@example.com" autocomplete="email">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="collab-phone">شماره تماس</label>
+                  <input type="tel" id="collab-phone" name="collab_phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" dir="ltr">
+                </div>
+                <div class="field">
+                  <label for="collab-role">حوزه همکاری *</label>
+                  <select id="collab-role" name="role">
+                    <option value="">انتخاب کنید ...</option>
+                    <option value="توسعه‌دهنده فرانت‌اند">توسعه‌دهنده فرانت‌اند</option>
+                    <option value="توسعه‌دهنده بک‌اند">توسعه‌دهنده بک‌اند</option>
+                    <option value="هوش مصنوعی / یادگیری ماشین">هوش مصنوعی / یادگیری ماشین</option>
+                    <option value="طراح UI/UX">طراح UI/UX</option>
+                    <option value="بازاریابی و تولید محتوا">بازاریابی و تولید محتوا</option>
+                    <option value="سایر">سایر</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="collab-portfolio">نمونه‌کار / گیت‌هاب / لینکدین</label>
+                <input type="text" id="collab-portfolio" name="portfolio" placeholder="https://github.com/username" dir="ltr">
+              </div>
+
+              <div class="field">
+                <label for="collab-message">درباره شما و نوع همکاری *</label>
+                <textarea id="collab-message" name="collab_message" rows="5" placeholder="چه مهارت‌هایی دارید و چطور می‌خواهید با ARTAX DEV همکاری کنید؟"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full" id="order-submit">
+              <span id="order-submit-text">ثبت سفارش و ادامه</span>
+              <span class="btn-loader" id="order-loader" style="display:none"></span>
+            </button>
+            <div id="order-message" class="form-message" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Side info -->
+        <aside class="order-side">
+          <div class="order-info-card">
+            <h3><span>🔐</span> پرداخت آنلاین امن</h3>
+            <ol class="pay-steps">
+              <li><b>انتخاب بسته و ثبت فرم</b><span>سفارش شما با یک کد پیگیری ثبت می‌شود.</span></li>
+              <li><b>انتقال به درگاه زرین‌پال</b><span>پرداخت با کلیه کارت‌های شتاب انجام می‌شود.</span></li>
+              <li><b>تأیید و شروع کار</b><span>پس از پرداخت موفق، سفارش تأیید و کار آغاز می‌شود.</span></li>
+            </ol>
+            <p class="order-info-note">
+              در حال حاضر این بخش نمایشی است؛ پس از راه‌اندازی روی هاست، ثبت سفارش‌ها و پرداخت آنلاین واقعی فعال می‌شود.
+            </p>
+          </div>
+
+          <div class="order-info-card">
+            <h3><span>🤝</span> همکاری با ما</h3>
+            <p class="order-info-text">
+              توسعه‌دهنده، طراح یا متخصص هوش مصنوعی هستید؟ از تب «درخواست همکاری» استفاده کنید؛
+              درخواست شما بررسی و در صورت تطابق، با شما تماس گرفته می‌شود.
+            </p>
+          </div>
+
+          <div class="order-info-card">
+            <h3><span>📞</span> نیاز به مشاوره دارید؟</h3>
+            <ul class="order-contact-list">
+              <li><a href="mailto:kiyan.rahmati.ss@gmail.com">kiyan.rahmati.ss@gmail.com</a></li>
+              <li><a href="https://t.me/Xyzc0de1" target="_blank" rel="noopener">Telegram: @Xyzc0de1</a></li>
+              <li><a href="https://github.com/kiyan-rahmati" target="_blank" rel="noopener">github.com/kiyan-rahmati</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">سوالات پرتکرار</span>
+        <h2 class="section-title">هر چیزی که باید <span class="gold-text">بدانید</span></h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>آیا الان می‌توانم سفارش واقعی ثبت کنم؟</summary>
+          <p>این صفحه در حال حاضر نمایشی است و سفارش‌ها در حالت آزمایشی ثبت می‌شوند. پس از خرید هاست و دامنه و راه‌اندازی بک‌اند، فرم به‌صورت واقعی ثبت می‌شود، ایمیل اطلاع‌رسانی ارسال می‌گردد و پرداخت آنلاین فعال خواهد شد.</p>
+        </details>
+        <details>
+          <summary>آیا پرداخت آنلاین امن است؟</summary>
+          <p>بله؛ پرداخت از طریق درگاه رسمی زرین‌پال انجام می‌شود و اطلاعات کارت شما هرگز در سایت ما ذخیره نمی‌شود. کد اتصال به درگاه از قبل آماده شده و فقط کافی است merchant_id در فایل config قرار بگیرد.</p>
+        </details>
+        <details>
+          <summary>امکان پرداخت مرحله‌ای وجود دارد؟</summary>
+          <p>بله؛ برای پروژه‌های بزرگ می‌توانید در چند مرحله پرداخت کنید. در فرم سفارش گزینه «هماهنگی تلفنی» را انتخاب کنید تا جزئیات هماهنگ شود.</p>
+        </details>
+        <details>
+          <summary>چطور برای همکاری درخواست بدهم؟</summary>
+          <p>در همین صفحه، تب «درخواست همکاری» را انتخاب کنید، حوزه تخصص و نمونه‌کارهای خود را وارد کنید و فرم را ارسال کنید.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/logo.png" data-logo alt="ARTAX DEV" class="footer-logo">
+        <div>
+          <strong>ARTAX DEV</strong>
+          <p>Engineering the Future</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">خانه</a>
+        <a href="../index.html#about">درباره</a>
+        <a href="../index.html#services">خدمات</a>
+        <a href="../projects/index.html">پروژه‌ها</a>
+        <a href="../pricing/index.html">نرخ‌نامه و سفارش</a>
+        <a href="../kiyan/index.html">کیان رحمتی</a>
+        <a href="../sepanta/index.html">سپنتا حسینی</a>
+        <a href="../index.html#contact">تماس</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> ARTAX DEV — تیم توسعه نرم‌افزار · Engineering the Future</p>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="back-to-top" aria-label="بازگشت به بالا">↑</a>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

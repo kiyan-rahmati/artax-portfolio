@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-labelledby="artaxTitle artaxDesc">
+  <title id="artaxTitle">ARTAX DEV</title>
+  <desc id="artaxDesc">لوگوی ARTAX DEV — مثلث طلایی با نماد بال‌دار هخامنشی و شعار Engineering the Future</desc>
+
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe9a8"/>
+      <stop offset="25%" stop-color="#e8c25a"/>
+      <stop offset="55%" stop-color="#b8860b"/>
+      <stop offset="80%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#f9e29c"/>
+    </linearGradient>
+    <linearGradient id="goldVertical" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3c4"/>
+      <stop offset="45%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9a7412"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe7a1"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a67c1a"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="textGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- ================= Triangle frame ================= -->
+  <path d="M320 40 L604 520 L36 520 Z"
+        fill="none" stroke="url(#gold)" stroke-width="16"
+        stroke-linejoin="round" filter="url(#softGlow)"/>
+  <path d="M320 72 L576 500 L64 500 Z"
+        fill="none" stroke="url(#goldVertical)" stroke-width="2.5"
+        stroke-linejoin="round" opacity="0.55"/>
+
+  <!-- ================= Winged Achaemenid emblem ================= -->
+  <g filter="url(#softGlow)">
+    <!-- central sun disc -->
+    <circle cx="320" cy="300" r="46" fill="none" stroke="url(#goldVertical)" stroke-width="9"/>
+    <circle cx="320" cy="300" r="30" fill="url(#goldVertical)" opacity="0.92"/>
+
+    <!-- bearded guardian head (stylized profile) -->
+    <g fill="url(#goldVertical)" stroke="#7a5c12" stroke-width="1.2">
+      <path d="M318 252
+               q22 -8 34 12
+               q8 14 4 34
+               q-3 16 -12 24
+               q6 18 -2 34
+               q-14 16 -36 8
+               q-16 -6 -16 -26
+               q-16 -10 -12 -30
+               q4 -18 20 -22
+               q6 -34 20 -34 Z"/>
+      <!-- eye -->
+      <circle cx="332" cy="286" r="3.4" fill="#0a0a0a" stroke="none"/>
+      <!-- beard strokes -->
+      <path d="M300 320 q10 14 26 10" fill="none" stroke="#7a5c12" stroke-width="1.4"/>
+      <path d="M304 334 q12 12 24 6" fill="none" stroke="#7a5c12" stroke-width="1.4"/>
+    </g>
+
+    <!-- crown / crenellated tiara -->
+    <path d="M300 258 q20 -18 40 0 l-4 -18 q-8 -8 -16 0 q-8 -8 -16 0 Z"
+          fill="url(#gold)" stroke="#7a5c12" stroke-width="1"/>
+
+    <!-- LEFT wing (feathers) -->
+    <g fill="url(#goldVertical)" stroke="#7a5c12" stroke-width="1.1">
+      <path d="M274 282 q-70 -10 -128 18 q60 -4 126 6 Z"/>
+      <path d="M272 298 q-78 -6 -138 30 q64 -10 136 0 Z"/>
+      <path d="M270 314 q-82 0 -140 42 q66 -16 138 -12 Z"/>
+      <path d="M270 330 q-80 8 -128 54 q60 -24 126 -28 Z"/>
+      <path d="M272 346 q-70 14 -108 56 q52 -26 106 -34 Z"/>
+    </g>
+
+    <!-- RIGHT wing (feathers, mirrored) -->
+    <g fill="url(#goldVertical)" stroke="#7a5c12" stroke-width="1.1">
+      <path d="M366 282 q70 -10 128 18 q-60 -4 -126 6 Z"/>
+      <path d="M368 298 q78 -6 138 30 q-64 -10 -136 0 Z"/>
+      <path d="M370 314 q82 0 140 42 q-66 -16 -138 -12 Z"/>
+      <path d="M370 330 q80 8 128 54 q-60 -24 -126 -28 Z"/>
+      <path d="M368 346 q70 14 108 56 q-52 -26 -106 -34 Z"/>
+    </g>
+  </g>
+
+  <!-- ================= Brand text ================= -->
+  <g filter="url(#textGlow)">
+    <text x="320" y="612" text-anchor="middle"
+          font-family="Cinzel, Georgia, 'Times New Roman', serif"
+          font-size="74" font-weight="700" letter-spacing="8"
+          fill="url(#goldText)">ARTAX DEV</text>
+
+    <!-- side rules -->
+    <line x1="70" y1="668" x2="238" y2="668" stroke="url(#gold)" stroke-width="3"/>
+    <line x1="402" y1="668" x2="570" y2="668" stroke="url(#gold)" stroke-width="3"/>
+
+    <text x="320" y="675" text-anchor="middle"
+          font-family="Cinzel, Georgia, serif"
+          font-size="20" letter-spacing="7"
+          fill="#d4af37">ENGINEERING THE FUTURE</text>
+  </g>
+</svg>
