@@ -161,13 +161,13 @@ button { font-family: inherit; }
 .nav-links a:hover::after, .nav-links a.active::after { width: 60%; }
 
 .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
-.theme-toggle, .mobile-menu-btn {
+.theme-toggle, .nav-install, .mobile-menu-btn {
   width: 42px; height: 42px; display: grid; place-items: center;
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-radius: var(--radius-md);
   cursor: pointer; transition: var(--trans-fast);
 }
-.theme-toggle:hover, .mobile-menu-btn:hover { border-color: var(--primary); color: var(--primary); }
+.theme-toggle:hover, .nav-install:hover, .mobile-menu-btn:hover { border-color: var(--primary); color: var(--primary); }
 
 .mobile-menu-btn { display: none; flex-direction: column; gap: 4px; }
 .mobile-menu-btn span { width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: var(--trans-fast); }
@@ -924,4 +924,162 @@ body.theme-ivory .form-message.info, body.theme-pearl .form-message.info { color
   .ov-card { padding: var(--space-4) var(--space-3); }
   .ov-card b { font-size: 1.2rem; }
   .profile-socials .btn { flex: 1 1 44%; text-align: center; justify-content: center; }
+}
+/* ==========================================================
+   PWA · Web App section · Install modal
+   ========================================================== */
+.pwa-installed .nav-install,
+.pwa-installed .app-install-btn { display: none !important; }
+
+.app-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: var(--space-10); align-items: center; overflow: hidden;
+  padding: var(--space-12) var(--space-10);
+  background: linear-gradient(150deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--border-strong); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+.app-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 14% 18%, var(--gold-soft), transparent 55%);
+}
+.app-card > * { position: relative; z-index: 1; }
+.app-copy .section-kicker { display: inline-block; margin-bottom: var(--space-2); }
+.app-copy .section-title { text-align: start; margin-bottom: var(--space-4); font-size: clamp(1.55rem, 2.7vw, 2.35rem); }
+.app-lead { color: var(--text-2); font-size: 0.97rem; line-height: 1.95; margin-bottom: var(--space-6); max-width: 560px; }
+.app-lead strong { color: var(--text); }
+
+.app-features {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3); margin-bottom: var(--space-6);
+}
+.app-features li {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);
+  transition: var(--trans-fast);
+}
+.app-features li:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.app-features li > span { font-size: 1.1rem; line-height: 1.5; flex-shrink: 0; }
+.app-features b { display: block; font-size: 0.85rem; color: var(--text); line-height: 1.6; }
+.app-features small { display: block; font-size: 0.73rem; color: var(--text-muted); line-height: 1.6; }
+
+.app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.app-size { font-size: 0.72rem; font-weight: 600; opacity: 0.8; }
+.app-status {
+  font-size: 0.82rem; color: var(--text-2); line-height: 1.85;
+  margin-bottom: var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+  max-width: 560px;
+}
+.app-note { font-size: 0.77rem; color: var(--text-muted); line-height: 1.95; max-width: 560px; }
+.app-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  direction: ltr; unicode-bidi: embed; font-size: 0.9em;
+  padding: 1px 6px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--primary);
+}
+.app-note a { color: var(--primary); font-weight: 700; }
+.app-note a:hover { color: var(--primary-light); }
+
+/* Phone mockup — fixed dark device colors on every theme */
+.app-visual { position: relative; min-height: 440px; display: grid; place-items: center; }
+.app-orbit {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 1px dashed var(--border-strong); pointer-events: none;
+}
+.app-orbit-1 { width: 330px; height: 330px; opacity: 0.55; }
+.app-orbit-2 { width: 440px; height: 440px; opacity: 0.28; }
+.app-phone {
+  position: relative; z-index: 2; width: 232px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 48px var(--space-5) var(--space-6); text-align: center;
+  background: linear-gradient(170deg, #17171c, #08080a);
+  border: 1px solid rgba(212, 175, 55, 0.42); border-radius: 38px;
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 6px rgba(255, 255, 255, 0.035);
+}
+.app-phone::before {
+  content: ""; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  width: 72px; height: 16px; border-radius: var(--radius-full);
+  background: #030304; border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.app-phone-icon {
+  width: 108px; height: 108px; border-radius: 26px; margin-top: 4px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.45);
+}
+.app-phone strong { font-family: var(--font-display); letter-spacing: 2px; font-size: 1.05rem; color: #f5f1e8; }
+.app-phone strong em { color: #d4af37; font-style: normal; }
+.app-phone-tag { font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 1.8px; color: rgba(245, 241, 232, 0.55); text-transform: uppercase; }
+.app-phone-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: var(--space-4); }
+.app-phone-chips span {
+  font-size: 0.7rem; color: #f5d76e; background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35); padding: 4px 10px; border-radius: var(--radius-full);
+}
+.app-float {
+  position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: var(--radius-md);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow); font-size: 0.78rem; font-weight: 700; color: var(--text);
+  white-space: nowrap;
+}
+.app-float b {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--gold-soft); color: var(--primary); font-size: 0.82rem; flex-shrink: 0;
+}
+.app-float-1 { top: 10%; right: 2%; }
+.app-float-2 { bottom: 10%; left: 2%; }
+
+/* Install help modal (injected by JS) */
+.install-modal {
+  position: fixed; inset: 0; z-index: 10000; display: none;
+  align-items: center; justify-content: center; padding: var(--space-4);
+}
+.install-modal.open { display: flex; }
+.install-modal-backdrop {
+  position: absolute; inset: 0; background: rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.install-modal-card {
+  position: relative; z-index: 1; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl); padding: var(--space-8) var(--space-6) var(--space-6);
+  box-shadow: var(--shadow); animation: projectIn 0.25s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.install-modal-close {
+  position: absolute; top: var(--space-3); left: var(--space-3);
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); cursor: pointer; font-size: 0.95rem; transition: var(--trans-fast);
+}
+.install-modal-close:hover { border-color: var(--primary); color: var(--primary); }
+.install-modal-kicker { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.install-modal-card h3 { font-size: 1.25rem; margin-bottom: var(--space-2); }
+.install-modal-lead { font-size: 0.88rem; color: var(--text-2); line-height: 1.9; margin-bottom: var(--space-4); }
+.install-steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); }
+.install-steps li { position: relative; counter-increment: step; padding-inline-start: 34px; font-size: 0.86rem; color: var(--text-2); line-height: 1.85; }
+.install-steps li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 2px;
+  width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--gold-soft); border: 1px solid var(--border-strong); color: var(--primary);
+  font-size: 0.74rem; font-weight: 800;
+}
+.install-modal-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+@media (max-width: 900px) {
+  .app-card { grid-template-columns: 1fr; gap: var(--space-8); padding: var(--space-10) var(--space-8); }
+  .app-visual { min-height: 430px; }
+}
+@media (max-width: 640px) {
+  .app-card { padding: var(--space-8) var(--space-5); }
+  .app-features { grid-template-columns: 1fr; }
+  .app-visual { min-height: 380px; }
+  .app-orbit-1 { width: 280px; height: 280px; }
+  .app-orbit-2 { width: 360px; height: 360px; }
+  .app-phone { width: 206px; padding: 44px var(--space-4) var(--space-5); border-radius: 34px; }
+  .app-phone-icon { width: 90px; height: 90px; border-radius: 22px; }
+  .app-float { padding: 8px 12px; font-size: 0.72rem; }
+  .app-float-1 { top: 2%; right: 0; }
+  .app-float-2 { bottom: 2%; left: 0; }
+  .app-actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+  .install-modal-card { padding: var(--space-8) var(--space-5) var(--space-5); }
 }

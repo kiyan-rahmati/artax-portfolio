@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آفلاین هستید | ARTAX DEV</title>
+  <meta name="theme-color" content="#0a0a0a">
+  <style>
+    :root { --gold: #d4af37; --gold-light: #f5d76e; --gold-deep: #a67c1a; --bg: #08080a; --surface: #121216; --text: #f5f1e8; --muted: #a49c8a; --border: rgba(212,175,55,0.22); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 70% 20%, rgba(212,175,55,0.14), transparent 45%), var(--bg);
+      line-height: 1.9; text-align: center;
+    }
+    .card {
+      max-width: 520px; width: 100%; padding: 48px 32px; border-radius: 28px;
+      background: linear-gradient(160deg, var(--surface), #0c0c0f);
+      border: 1px solid var(--border); box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+    }
+    .mark {
+      width: 74px; height: 74px; margin: 0 auto 22px; display: grid; place-items: center;
+      border-radius: 22px; font: 800 1.7rem/1 Georgia, serif; color: #17120a;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold) 50%, var(--gold-deep));
+      box-shadow: 0 14px 34px rgba(212,175,55,0.32);
+    }
+    h1 { font-size: 1.65rem; margin-bottom: 10px; color: var(--gold-light); }
+    p { color: var(--muted); font-size: 0.95rem; margin-bottom: 26px; }
+    p strong { color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    button, a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0.8rem 1.7rem; border-radius: 14px; font: inherit; font-weight: 700; font-size: 0.92rem;
+      cursor: pointer; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .primary { border: 0; color: #17120a; background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep)); box-shadow: 0 10px 26px rgba(212,175,55,0.3); }
+    .ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
+    button:hover, a:hover { transform: translateY(-2px); }
+    small { display: block; margin-top: 22px; color: #7d7666; font-size: 0.76rem; letter-spacing: 0.4px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">A</div>
+    <h1>آفلاین هستید</h1>
+    <p>
+      اتصال اینترنت قطع است و این صفحه در حافظه وب‌اپ ذخیره نشده بود.
+      <strong>صفحه اصلی، پروژه‌ها و نرخ‌نامه</strong> در حالت آفلاین از حافظه وب‌اپ در دسترس‌اند.
+    </p>
+    <div class="actions">
+      <button type="button" class="primary" onclick="location.reload()">تلاش دوباره</button>
+      <a class="ghost" href="./index.html" id="offline-home-link">بازگشت به صفحه اصلی</a>
+    </div>
+    <small>ARTAX DEV — Engineering the Future</small>
+  </main>
+  <script>
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.scope) document.getElementById("offline-home-link").href = reg.scope + "index.html";
+      }).catch(function () {});
+    }
+  </script>
+</body>
+</html>

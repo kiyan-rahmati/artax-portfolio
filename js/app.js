@@ -580,7 +580,11 @@
           showMessage("error", data.message || "خطا در ارسال پیام.");
         }
       } catch (err) {
-        showMessage("error", "خطا در ارتباط با سرور. لطفاً از طریق ایمیل تماس بگیرید.");
+        if (navigator.onLine === false) {
+          showMessage("error", "اتصال اینترنت قطع است. لطفاً پس از برقراری اتصال دوباره تلاش کنید.");
+        } else {
+          showMessage("error", "خطا در ارتباط با سرور. لطفاً از طریق ایمیل تماس بگیرید.");
+        }
       } finally {
         formBtn.disabled = false;
         formBtnText.textContent = "ارسال پیام";
@@ -808,6 +812,11 @@
           " — می‌توانید از طریق کارت به کارت یا تماس تلفنی پرداخت کنید."
         );
       } catch (err) {
+        // Offline: don't pretend the order was saved — ask the user to reconnect.
+        if (navigator.onLine === false) {
+          showOrderMessage("error", "اتصال اینترنت قطع است و ثبت سفارش انجام نشد. لطفاً پس از برقراری اتصال دوباره تلاش کنید.");
+          return;
+        }
         // Network error / file:// preview / static hosting → demo mode
         showDemoSuccess();
       } finally {
@@ -817,6 +826,162 @@
       }
     });
   }
+
+  /* ==========================================================
+     PWA · Service Worker · Install button · Install help modal
+     ========================================================== */
+  (() => {
+    const DOC = document.documentElement;
+    const DOWNLOAD_URL = PAGE_BASE + "downloads/artax-dev-app.zip";
+    const standalone = () =>
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    let deferredPrompt = null;
+    let modalEl = null;
+
+    const statusEl = document.getElementById("app-status");
+    function setStatus(text) { if (statusEl) statusEl.textContent = text; }
+
+    function syncInstalledState() {
+      const installed = standalone();
+      DOC.classList.toggle("pwa-installed", installed);
+      if (installed) {
+        setStatus("✓ وب‌اپ ARTAX DEV روی این دستگاه نصب شده است؛ از صفحه اصلی یا منوی برنامه‌ها بازش کن.");
+      } else if (deferredPrompt) {
+        setStatus("وب‌اپ آماده نصب است — روی دکمه «نصب وب‌اپ» بزن.");
+      } else if (isIOS) {
+        setStatus("روی iPhone / iPad: دکمه اشتراک‌گذاری (Share) ← «افزودن به صفحه اصلی» (Add to Home Screen).");
+      } else {
+        setStatus("برای نصب، دکمه «نصب وب‌اپ» را بزن؛ اگر پنجره نصب باز نشد، از منوی مرورگر گزینه «Install app / نصب برنامه» را انتخاب کن.");
+      }
+    }
+
+    function closeModal() {
+      if (!modalEl) return;
+      modalEl.classList.remove("open");
+      modalEl.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openModal() {
+      if (!modalEl) {
+        modalEl = document.createElement("div");
+        modalEl.className = "install-modal";
+        modalEl.id = "install-modal";
+        modalEl.setAttribute("role", "dialog");
+        modalEl.setAttribute("aria-modal", "true");
+        modalEl.setAttribute("aria-labelledby", "install-modal-title");
+        modalEl.setAttribute("aria-hidden", "true");
+        modalEl.innerHTML = `
+          <div class="install-modal-backdrop" data-close-modal></div>
+          <div class="install-modal-card" role="document">
+            <button type="button" class="install-modal-close" data-close-modal aria-label="بستن">✕</button>
+            <span class="install-modal-kicker">اپلیکیشن ARTAX DEV</span>
+            <h3 id="install-modal-title">نصب وب‌اپ روی دستگاه</h3>
+            <p class="install-modal-lead" id="install-modal-lead"></p>
+            <ol class="install-steps" id="install-modal-steps"></ol>
+            <div class="install-modal-actions">
+              <a class="btn btn-gold btn-sm" href="${esc(DOWNLOAD_URL)}" download>دانلود نسخه ZIP</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-close-modal>متوجه شدم</button>
+            </div>
+          </div>`;
+        document.body.appendChild(modalEl);
+        modalEl.addEventListener("click", (e) => {
+          if (e.target.closest("[data-close-modal]")) closeModal();
+        });
+      }
+
+      const stepsEl = modalEl.querySelector("#install-modal-steps");
+      const leadEl = modalEl.querySelector("#install-modal-lead");
+      const steps = [];
+      if (deferredPrompt) {
+        leadEl.textContent = "مرورگر تو از نصب مستقیم پشتیبانی می‌کند.";
+        steps.push("روی دکمه «نصب وب‌اپ» بزن و در پنجره بازشده گزینه Install / نصب را تأیید کن.");
+        steps.push("آیکون ARTAX DEV روی صفحه اصلی یا میز برنامه‌ها اضافه می‌شود.");
+      } else if (isIOS) {
+        leadEl.textContent = "در Safari روی iPhone یا iPad این مراحل را انجام بده:";
+        steps.push("دکمه اشتراک‌گذاری (Share) در نوار پایین Safari را بزن.");
+        steps.push("گزینه «Add to Home Screen» (افزودن به صفحه اصلی) را انتخاب کن.");
+        steps.push("روی «Add» بزن تا آیکون ARTAX DEV روی صفحه اصلی ظاهر شود.");
+      } else {
+        leadEl.textContent = "اگر مرورگرت پنجره نصب را نشان نداد، از منوی مرورگر استفاده کن یا نسخه ZIP را دانلود کن:";
+        steps.push("در Chrome / Edge روی منوی سه‌نقطه (⋮) بزن و «Install app» یا «Apps → Install this site as an app» را انتخاب کن.");
+        steps.push("نسخه ZIP را دانلود کن و برای اجرای کامل PWA آن را روی localhost یا یک هاست HTTPS قرار بده.");
+        steps.push("پس از نصب، وب‌اپ از صفحه اصلی/میز برنامه‌ها و حتی بدون اینترنت باز می‌شود.");
+      }
+      stepsEl.innerHTML = steps.map((s) => `<li>${esc(s)}</li>`).join("");
+      modalEl.classList.add("open");
+      modalEl.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      const closeBtn = modalEl.querySelector(".install-modal-close");
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    async function triggerInstall() {
+      if (standalone()) { syncInstalledState(); return; }
+      if (deferredPrompt) {
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            setStatus("در حال نصب وب‌اپ ...");
+            return;
+          }
+          setStatus("نصب لغو شد؛ هر وقت خواستی دوباره روی «نصب وب‌اپ» بزن.");
+        } catch (err) {
+          syncInstalledState();
+          openModal();
+        }
+        return;
+      }
+      openModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Delegated clicks so buttons added later (or in the modal) work too.
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest("[data-install-app]");
+      if (btn) {
+        e.preventDefault();
+        triggerInstall();
+      }
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      DOC.classList.add("pwa-installable");
+      syncInstalledState();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      DOC.classList.remove("pwa-installable");
+      DOC.classList.add("pwa-installed");
+      setStatus("✓ وب‌اپ با موفقیت نصب شد — از صفحه اصلی یا منوی برنامه‌ها بازش کن.");
+    });
+    if (window.matchMedia) {
+      try {
+        window.matchMedia("(display-mode: standalone)").addEventListener("change", syncInstalledState);
+      } catch (e) { /* older browsers */ }
+    }
+    syncInstalledState();
+
+    // Register the service worker (needs HTTPS or localhost; skipped on file://)
+    if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(PAGE_BASE + "sw.js").catch((err) => {
+          console.warn("Service worker registration failed:", err && err.message ? err.message : err);
+        });
+      });
+    }
+  })();
 
   /* ---------------- Year ---------------- */
   const yearEl = document.getElementById("year");

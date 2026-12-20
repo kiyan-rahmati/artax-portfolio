@@ -6,11 +6,17 @@
   <title>نرخ‌نامه، سفارش و پرداخت آنلاین | ARTAX DEV</title>
   <meta name="description" content="نرخ‌نامه خدمات ARTAX DEV، ثبت سفارش پروژه، درخواست همکاری و پرداخت آنلاین امن.">
   <meta name="theme-color" content="#0a0a0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ARTAX DEV">
   <meta property="og:title" content="نرخ‌نامه و سفارش | ARTAX DEV">
   <meta property="og:description" content="بسته‌های طراحی سایت، فروشگاه و هوش مصنوعی — ثبت سفارش و پرداخت آنلاین">
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -47,6 +53,12 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+        <button class="theme-toggle nav-install" id="install-app" type="button" data-install-app aria-label="نصب وب‌اپ ARTAX DEV" title="نصب وب‌اپ">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v10m0 0-4-4m4 4 4-4"/>
+            <path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>
           </svg>
         </button>
         <a href="#order" class="btn btn-gold btn-sm nav-cta">ثبت سفارش</a>
@@ -404,6 +416,7 @@
         <a href="../kiyan/index.html">کیان رحمتی</a>
         <a href="../sepanta/index.html">سپنتا حسینی</a>
         <a href="../index.html#contact">تماس</a>
+        <a href="../downloads/artax-dev-app.zip" download>دانلود وب‌اپ (ZIP)</a>
       </div>
       <p class="footer-copy">&copy; <span id="year"></span> ARTAX DEV — تیم توسعه نرم‌افزار · Engineering the Future</p>
     </div>

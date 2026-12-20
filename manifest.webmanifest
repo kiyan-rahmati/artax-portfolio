@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "ARTAX DEV — تیم توسعه نرم‌افزار",
+  "short_name": "ARTAX DEV",
+  "description": "وب‌اپ رسمی ARTAX DEV: پروژه‌های زنده، نمونه‌کارهای تیم، نرخ‌نامه و سفارش — سریع، فارسی و قابل نصب.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#08080a",
+  "theme_color": "#0a0a0a",
+  "categories": ["business", "developer", "productivity"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "پروژه‌های زنده",
+      "short_name": "پروژه‌ها",
+      "description": "پروژه‌های زنده تیم روی گیت‌هاب",
+      "url": "./projects/index.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "نرخ‌نامه و سفارش",
+      "short_name": "سفارش",
+      "description": "بسته‌های خدمات، ثبت سفارش و درخواست همکاری",
+      "url": "./pricing/index.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
